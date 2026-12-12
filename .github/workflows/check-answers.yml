@@ -9,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Compile C++ code
-      run: g++ -std=c++17 main.cpp -o solution
+      - name: Compile C++ code
+        run: g++ -std=c++17 main.cpp -o solution
 
-    - name: Run tests
-      run: python checker.py
+      - name: Run tests
+        run: python ./checker.py
