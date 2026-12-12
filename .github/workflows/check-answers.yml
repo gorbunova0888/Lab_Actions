@@ -16,6 +16,4 @@ jobs:
         run: g++ -std=c++17 main.cpp -o solution
 
       - name: Run tests
-        run: |
-          ls -la
-          python checker.py
+        run: python ${{ github.workspace }}/checker.py
