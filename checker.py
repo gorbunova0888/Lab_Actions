@@ -4,12 +4,12 @@ import re
 
 tests = [
     {
-        "input": "0.52 -3.552 3.24",
-        "expected": [1.870927, 1.115212, -2.986184]
+        "input": "2 3\n",
+        "expected": [6.0, 10.0]
     },
     {
-        "input": "1 -6 11", 
-        "expected": [3.0, 2.0, 1.0]
+        "input": "4.5 2\n",
+        "expected": [9.0, 13.0]
     }
 ]
 
@@ -26,19 +26,16 @@ def run_test(input_data, expected_output):
         return False
         
     output = process.stdout
-    numbers = re.findall(r"=\s*(-?\d+\.\d+)", output)
+    numbers = re.findall(r"-?\d+\.\d+|-?\d+", output)
     
-    if len(numbers) != 3:
-        print(f"ОШИБКА: Не удалось найти 3 корня в выводе. Вывод программы:\n{output}")
+    if len(numbers) < 2:
+        print(f"ОШИБКА: Не удалось найти ответы в выводе. Вывод программы:\n{output}")
         return False
         
-    actual_values = [float(num) for num in numbers]
-    
-    actual_values.sort()
-    expected_sorted = sorted(expected_output)
+    actual_values = [float(num) for num in numbers[:2]]
     
     is_correct = True
-    for actual, expected in zip(actual_values, expected_sorted):
+    for actual, expected in zip(actual_values, expected_output):
         if abs(actual - expected) > 0.01:
             is_correct = False
             break
@@ -46,7 +43,7 @@ def run_test(input_data, expected_output):
     if not is_correct:
         print(f"ТЕСТ ПРОВАЛЕН!")
         print(f"Вход: {input_data}")
-        print(f"Ожидалось: {expected_sorted}")
+        print(f"Ожидалось: {expected_output}")
         print(f"Получено: {actual_values}")
         return False
         
