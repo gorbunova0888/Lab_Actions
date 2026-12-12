@@ -16,4 +16,6 @@ jobs:
         run: g++ -std=c++17 main.cpp -o solution
 
       - name: Run tests
-        run: python ./checker.py
+        run: |
+          ls -la
+          python checker.py
